@@ -16,7 +16,7 @@ Fusion 360, MATLAB/Simulink
 
 ## Run it
 ```
-git clone <repo-url>
+git clone https://github.com/GearCurio/automotive-engineering-journey.git
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
