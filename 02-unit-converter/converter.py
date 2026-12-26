@@ -14,11 +14,10 @@ def rads_to_rpm(n):
     return int(n)*9.5481
 
 
-test = int(input(""))
-if not int(test):
-    print("enter a number")
-result = kmh_to_ms(test)
-print(f"{result:.4f}")
+print(kmh_to_ms(100))  # 27.7778
+print(ms_to_kmh(25))  # 90.00
+print(rpm_to_rads(3000))  # 314.159
+print(rads_to_rpm(314.159))  # 3000.01
 
 
 L_per_G_US = float(3.785411784)
