@@ -1,5 +1,5 @@
 def kmh_to_ms(n):
-    return int(n)*0.2778
+    return int(n)*0.2777777778
 
 
 def ms_to_kmh(n):
@@ -7,11 +7,11 @@ def ms_to_kmh(n):
 
 
 def rpm_to_rads(n):
-    return int(n)*0.1047
+    return int(n)*0.1047196667
 
 
 def rads_to_rpm(n):
-    return int(n)*9.5481
+    return int(n)*9.5493046515
 
 
 print(kmh_to_ms(100))  # 27.7778
