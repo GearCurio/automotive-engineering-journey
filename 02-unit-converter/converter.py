@@ -58,3 +58,22 @@ print(mpg_to_l_per_100km(30, "uk"))  # 9.416
 print(l_per_100km_to_mpg(8))  # 29.4
 print(l_per_100km_to_mpg(8, "uk"))  # 35.31
 print(kmpl_to_l_per_100km(12.5))   # 8.0
+
+
+def hp_to_kw(hp, kind="mechanical"):
+    kind = kind.lower()
+    if kind == "mechanical":
+        return hp*0.74569987
+    elif kind == "metric":
+        return hp*0.73549875
+    else:
+        print("enter kind")
+
+
+def nm_to_lbft(nm):
+    return nm*0.737562149
+
+
+print(hp_to_kw(200))  # 149.14
+print(hp_to_kw(200, "metric"))  # 147.1
+print(nm_to_lbft(250))  # 184.39
