@@ -1,4 +1,3 @@
-
 def tyre_radius_m(code):
     if len(code.split("/")) != 2:
         raise ValueError(f"Invalid tyre code:{code!r}")
