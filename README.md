@@ -1,6 +1,6 @@
 # Automotive Engineering Journey
 
-Scripts and notebooks from my self-directed automotive engineering study. Everything here is work in progress.
+ Progress and achievements from schooling and self-taught automotive engineering study. (Nothing starts BIG.)
 
 ## Projects
 - **01-torque-curve**: torque and power curves plotted with NumPy and Matplotlib. Uses made-up numbers for now. A version based on a real engine spec sheet is planned.
