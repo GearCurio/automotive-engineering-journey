@@ -41,6 +41,28 @@ def rpm_at_speed(speed_in_kmh, gear_ratio, final_drive, radius_m):
     return rpm
 
 
+def real_speed_when_speedo_reads(indicated_kmh, stock_code, fitted_code):
+    stock_radius = tyre_radius_m(stock_code)
+    fitted_radius = tyre_radius_m(fitted_code)
+    radius_ratio = fitted_radius / stock_radius
+    real_speed = indicated_kmh * radius_ratio
+    return real_speed
+
+
+gear_ratio = [3.58, 2.04, 1.33, 1.00, 0.80]
+final_drive = 3.9
+tyre_radius = tyre_radius_m("205/55R16")
+print("GEARBOX SPEED_KM/H TABLE")
+print("-" * 45)
+
+print(f"{'Gear':<10}{'Ratio':<10}{'3000 RPM':<10}{'6000 RPM':<10}")
+print("-" * 45)
+for number, ratio in enumerate(gear_ratio, start=1):
+    speed_kmh_3000 = speed_kmh(3000, ratio, final_drive, tyre_radius)
+    speed_kmh_6000 = speed_kmh(6000, ratio, final_drive, tyre_radius)
+    print(f"{number:<10.2f}{ratio:<10}{speed_kmh_3000:<10.2f}{speed_kmh_6000:<10.2f}")
+
+
 if __name__ == "__main__":
     radius = tyre_radius_m("205/55R16")
     test_speed = speed_kmh(3000, 0.8, 3.9, radius)
@@ -49,3 +71,4 @@ if __name__ == "__main__":
     print(test_speed)
     print(rpm_at_speed(100, 0.8, 3.9, radius))
     print(rpm_at_speed(test_speed, 0.8, 3.9, radius))
+    print(real_speed_when_speedo_reads(100, "205/55R16", "215/60R16"))
