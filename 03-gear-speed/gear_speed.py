@@ -19,25 +19,25 @@ def tyre_radius_m(code):
     return loaded_radius/1000
 
 
-def speed_kmh(rpm, gear_ratio, final_drive, radius_m):
-    if rpm < 0 or gear_ratio <= 0 or final_drive <= 0 or radius_m <= 0:
+def speed_kmh(rpm, gear_ratio_, final_drive_, radius_m):
+    if rpm < 0 or gear_ratio_ <= 0 or final_drive_ <= 0 or radius_m <= 0:
         raise ValueError(
-            f"Invalid input values: rpm={rpm}, gear_ratio={gear_ratio}, final_drive={final_drive}, radius_m={radius_m}")
-    wheel_rpm = rpm / (gear_ratio * final_drive)
+            f"Invalid input values: rpm={rpm}, gear_ratio={gear_ratio_}, final_drive={final_drive_}, radius_m={radius_m}")
+    wheel_rpm = rpm / (gear_ratio_ * final_drive_)
     angular_velocity = wheel_rpm * (2 * math.pi / 60)
     linear_velocity = angular_velocity * radius_m
     speed = linear_velocity * 3.6
     return speed
 
 
-def rpm_at_speed(speed_in_kmh, gear_ratio, final_drive, radius_m):
-    if speed_in_kmh < 0 or gear_ratio <= 0 or final_drive <= 0 or radius_m <= 0:
+def rpm_at_speed(speed_in_kmh, gear_ratio_, final_drive_, radius_m):
+    if speed_in_kmh < 0 or gear_ratio_ <= 0 or final_drive_ <= 0 or radius_m <= 0:
         raise ValueError(
-            f"Invalid input values: rpm={speed_in_kmh}, gear_ratio={gear_ratio}, final_drive={final_drive}, radius_m={radius_m}")
+            f"Invalid input values: rpm={speed_in_kmh}, gear_ratio={gear_ratio_}, final_drive={final_drive_}, radius_m={radius_m}")
     speed_in_ms = speed_in_kmh/3.6
-    Angular_velocity = speed_in_ms/radius_m
-    wheel_Rpm = Angular_velocity*(60/(2*math.pi))
-    rpm = wheel_Rpm*gear_ratio*final_drive
+    angular_velocity = speed_in_ms/radius_m
+    wheel_rpm = angular_velocity*(60/(2*math.pi))
+    rpm = wheel_rpm*gear_ratio_*final_drive_
     return rpm
 
 
